@@ -205,19 +205,42 @@
       <h2 id="steps-h">No new software for your crews</h2>
     </div>
 
-    <div class="grid cols-3">
-      <article class="card">
-        <span class="k">Step 1</span>
+    <!-- Animated flow: styles under "Three steps flow" in assets/css/styles.css, behaviour at the end of assets/js/site.js.
+         Without JavaScript, or with reduced motion switched on, it simply shows as three static cards. -->
+    <div class="steps-flow" id="steps-flow">
+      <article class="card step">
+        <div class="step-top">
+          <span class="step-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg>
+          </span>
+          <span class="k">Step 1</span>
+        </div>
         <h3>ERP job sync</h3>
         <p>Sentra reads your active jobs and assigned foremen from your ERP or job management system, so it knows who to ring and which job they're on.</p>
       </article>
-      <article class="card">
-        <span class="k">Step 2</span>
+
+      <div class="step-link" aria-hidden="true"><i></i></div>
+
+      <article class="card step">
+        <div class="step-top">
+          <span class="step-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span class="k">Step 2</span>
+        </div>
         <h3>Foreman check-in</h3>
         <p>A short phone call at knock-off or on the drive home. A few fixed questions on extra work, hours, materials and who instructed it. Two or three minutes, voice only.</p>
       </article>
-      <article class="card">
-        <span class="k">Step 3</span>
+
+      <div class="step-link" aria-hidden="true"><i></i></div>
+
+      <article class="card step">
+        <div class="step-top">
+          <span class="step-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14.5l2 2 4-4"/></svg>
+          </span>
+          <span class="k">Step 3</span>
+        </div>
         <h3>Job record and office summary</h3>
         <p>Draft VO notes land on the job record. The PM, estimator or office gets a summary the same day, with any missing SI or written confirmation flagged for chasing.</p>
       </article>
@@ -233,9 +256,10 @@
 </section>
 
 <!-- ========================= SYSTEMS ========================= -->
-<!-- LOGOS: names are shown as text tiles for now. To use official logo files, save them in assets/img/logos/
-     and replace a tile's text with, for example: <img src="assets/img/logos/xero.svg" alt="Xero" height="28">
-     Only use official files from each company's brand or media page, and follow their usage rules. -->
+<!-- LOGOS: each tile shows a neutral lettermark, not the company's own logo. To use an official logo, save the file
+     from that company's brand or media page into assets/img/logos/ and replace the lettermark span in that tile with:
+       <span class="logo" aria-hidden="true"><img src="assets/img/logos/xero.svg" alt="" height="26"></span>
+     Follow each company's logo usage rules. -->
 <section class="block alt" id="systems" aria-labelledby="systems-h">
   <div class="wrap">
     <div class="section-head">
@@ -245,25 +269,52 @@
     </div>
     <div class="sys-groups">
       <div class="sys-group">
-        <h3>Job systems and ERP</h3>
-        <ul class="sys-list" aria-label="Job systems and ERP">
-          <li>Simpro</li><li>Odoo</li><li>SAP</li>
+        <h3>Field service and jobs</h3>
+        <ul class="sys-list" aria-label="Field service and jobs">
+          <li><span class="logo" aria-hidden="true">M8</span>ServiceM8</li>
+          <li><span class="logo" aria-hidden="true">AF</span>AroFlo</li>
+          <li><span class="logo" aria-hidden="true">SP</span>Simpro</li>
+          <li><span class="logo" aria-hidden="true">FG</span>Fergus</li>
+          <li><span class="logo" aria-hidden="true">TF</span>Tradify</li>
+        </ul>
+      </div>
+      <div class="sys-group">
+        <h3>Projects and claims</h3>
+        <ul class="sys-list" aria-label="Projects and claims">
+          <li><span class="logo" aria-hidden="true">PC</span>Procore</li>
+          <li><span class="logo" aria-hidden="true">AX</span>Aconex</li>
+          <li><span class="logo" aria-hidden="true">PA</span>Payapps</li>
+        </ul>
+      </div>
+      <div class="sys-group">
+        <h3>ERP</h3>
+        <ul class="sys-list" aria-label="ERP">
+          <li><span class="logo" aria-hidden="true">OD</span>Odoo</li>
+          <li><span class="logo t3" aria-hidden="true">SAP</span>SAP</li>
+          <li><span class="logo t4" aria-hidden="true">D365</span>Dynamics 365</li>
         </ul>
       </div>
       <div class="sys-group">
         <h3>Accounting</h3>
         <ul class="sys-list" aria-label="Accounting">
-          <li>Xero</li><li>QuickBooks</li>
+          <li><span class="logo" aria-hidden="true">X</span>Xero</li>
+          <li><span class="logo" aria-hidden="true">MY</span>MYOB</li>
+          <li><span class="logo" aria-hidden="true">QB</span>QuickBooks</li>
+          <li><span class="logo" aria-hidden="true">RK</span>Reckon</li>
         </ul>
       </div>
       <div class="sys-group wide">
         <h3>Infrastructure and AI we use</h3>
         <ul class="sys-list" aria-label="Infrastructure and AI">
-          <li>Hetzner</li><li>AWS</li><li>Claude</li><li>OpenAI</li><li>ElevenLabs</li>
+          <li><span class="logo" aria-hidden="true">HZ</span>Hetzner</li>
+          <li><span class="logo t3" aria-hidden="true">AWS</span>AWS</li>
+          <li><span class="logo" aria-hidden="true">CL</span>Claude</li>
+          <li><span class="logo" aria-hidden="true">OA</span>OpenAI</li>
+          <li><span class="logo" aria-hidden="true">11</span>ElevenLabs</li>
         </ul>
       </div>
     </div>
-    <p class="sys-note">Product names belong to their respective owners. Sentra Technologies is independent and is not affiliated with, endorsed by or a partner of any of them.</p>
+    <p class="sys-note">Product names belong to their respective owners. Sentra Technologies is independent and is not affiliated with, endorsed by or a partner of any of them. How we connect to each system depends on its API or import options, and is confirmed in your written scope.</p>
   </div>
 </section>
 
@@ -325,7 +376,7 @@
     <div>
       <h4>Contact</h4>
       <ul>
-        <li><a href="mailto:lohan@sentratechnologies.com">lohan@sentratechnologies.com</a></li>
+        <li><a href="mailto:lohan@sentratechnologies.co">lohan@sentratechnologies.co</a></li>
         <li><a href="tel:+61370480469">+61 3 704 804 69</a></li>
         <li><a href="tel:+94704669834">+94 70 4669834</a></li>
         <li><a href="https://wa.me/94704669834" target="_blank" rel="noopener">WhatsApp</a></li>

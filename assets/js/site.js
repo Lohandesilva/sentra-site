@@ -34,7 +34,7 @@
          No backend needed. To change where enquiries go, edit TO below. ---- */
   var form = document.getElementById("enquiry");
   if (form) {
-    var TO = "lohan@sentratechnologies.com";
+    var TO = "lohan@sentratechnologies.co";
     var status = document.getElementById("enquiry-status");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -60,5 +60,23 @@
         status.textContent = "Your email app should open with the details filled in. If it does not, email " + TO + " directly.";
       }
     });
+  }
+
+  /* ---- Home page "Three steps" flow: reveal on scroll, then a gentle loop.
+         Skipped for visitors who prefer reduced motion (they see the static cards). ---- */
+  var flow = document.getElementById("steps-flow");
+  if (flow && "IntersectionObserver" in window &&
+      !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    flow.classList.add("anim-ready");
+    var started = false;
+    new IntersectionObserver(function (entries) {
+      var on = entries[0].isIntersecting;
+      if (on && !started) {
+        started = true;
+        flow.classList.add("in-view");
+        window.setTimeout(function () { flow.classList.add("is-live"); }, 1100);
+      }
+      flow.classList.toggle("paused", !on);
+    }, { threshold: 0.2 }).observe(flow);
   }
 })();
