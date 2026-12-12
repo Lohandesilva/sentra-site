@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live demo | Sentra Technologies</title>
+<meta name="description" content="Try the Sentra site-office voice agent: describe a variation by phone-style call and see the variation notice it produces.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="demo">
+<a class="skip" href="#demo-main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="Sentra Technologies, home">
+      <img class="mark" src="../assets/img/sentra-mark.png" alt="" width="80" height="27">
+      <span class="brand-text"><b>Sentra Technologies</b><span>Live demo</span></span>
+    </a>
+    <a class="btn btn-ghost btn-sm" href="../index.html">Back to main site</a>
+  </div>
+</header>
+
+<main id="demo-main">
+<section class="page-hero demo-hero">
+  <div class="wrap">
+    <span class="eyebrow">Live demo</span>
+    <h1>Describe a variation. See the notice it produces.</h1>
+    <p class="lead">You play a foreman on site. Ring the site-office agent, tell it about a variation that has come up, and the agent asks the questions an office would ask. When the call ends, the variation notice is drawn up for you.</p>
+  </div>
+</section>
+
+<section class="block paper demo-body">
+  <div class="wrap demo-grid">
+
+    <!-- ============ LEFT: the call ============ -->
+    <div class="demo-col">
+      <div class="panel" id="brief">
+        <h2>Before you call</h2>
+        <p>Imagine a variation has just come up on a job. Use any job you like, real or made up. The agent will ask for:</p>
+        <ul class="ticks">
+          <li>Job code or project name</li>
+          <li>Who instructed the work, and how</li>
+          <li>What the extra work is, and where</li>
+          <li>The workers involved and their hours</li>
+          <li>Materials, plant and any delay</li>
+        </ul>
+        <p class="small">Speak normally. If you don't know something, say so, and it will show as "Not stated" on the notice.</p>
+      </div>
+
+      <div class="panel" id="callbox">
+        <div id="state-closed" class="note warn" hidden>
+          <b>The demo is currently closed.</b> Please contact Lohan to arrange a time.
+        </div>
+        <div id="state-unconfigured" class="note warn" hidden>
+          <b>The voice demo isn't connected yet.</b> You can still look at a sample notice below.
+        </div>
+
+        <form id="start-form" autocomplete="off">
+          <label for="code">Demo access code</label>
+          <input id="code" name="code" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="Enter the code you were given" maxlength="40">
+          <button class="btn btn-brass" id="call-btn" type="submit">Call the site-office agent</button>
+          <p class="small">Your browser will ask for microphone access. The call is limited to a few minutes. Nothing is saved to any system.</p>
+          <p class="err" id="err" role="alert" hidden></p>
+        </form>
+
+        <div id="live" hidden>
+          <div class="live-top">
+            <span class="pulse" aria-hidden="true"></span>
+            <b id="live-label">Connecting&hellip;</b>
+            <span id="timer" class="timer">0:00</span>
+          </div>
+          <div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <ol id="live-log" class="log" aria-live="polite"></ol>
+          <button class="btn btn-outline" id="end-btn" type="button">End call</button>
+        </div>
+
+        <p class="small sample-link"><button class="linklike" id="sample-btn" type="button">See a sample notice without calling</button></p>
+      </div>
+    </div>
+
+    <!-- ============ RIGHT: the notice ============ -->
+    <div class="demo-col">
+      <div id="placeholder" class="panel placeholder">
+        <h2>Your variation notice</h2>
+        <p>It appears here when the call ends: the notice, the message that would go to the owner and project manager, and a checklist of what is still outstanding.</p>
+        <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div id="working" class="panel" hidden>
+        <h2>Writing up your notice&hellip;</h2>
+        <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div id="nolog" class="panel" hidden>
+        <h2>The call ended before the notice was logged</h2>
+        <p>The agent needs to read the details back and get your OK before it logs a variation. Start a new call and stay on until it says it has logged it.</p>
+        <button class="btn btn-brass btn-sm" type="button" id="retry-btn">Try again</button>
+      </div>
+
+      <div id="result" hidden>
+        <article class="doc" id="doc" aria-labelledby="doc-title"></article>
+
+        <div class="panel notif" id="notif">
+          <div class="notif-h">
+            <h3>What the owner and PM would receive</h3>
+            <div class="tabs" role="tablist" aria-label="Notification style">
+              <button role="tab" aria-selected="true" data-tab="email" type="button">Email</button>
+              <button role="tab" aria-selected="false" data-tab="chat" type="button">WhatsApp</button>
+            </div>
+          </div>
+          <div id="notif-body"></div>
+        </div>
+
+        <div class="panel todo" id="todo"></div>
+
+        <details class="panel" id="transcript-box">
+          <summary>Call transcript</summary>
+          <ol class="log" id="transcript"></ol>
+        </details>
+
+        <div class="actions">
+          <button class="btn btn-brass" id="print-btn" type="button">Print or save as PDF</button>
+          <button class="btn btn-outline" id="again-btn" type="button">Run another call</button>
+          <a class="btn btn-outline" href="../about.html#book">Book a walkthrough</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="block tight demo-foot">
+  <div class="wrap">
+    <p class="small">This is a demonstration. The notice is drawn up from the call and is not sent or saved anywhere. In a real setup it would be written into your own job or ERP system, using your own job codes and approval rules. The layout is an example format, not a contract form. Calls are processed by third-party voice and AI services.</p>
+  </div>
+</section>
+</main>
+
+<script src="vendor/elevenlabs-client.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
