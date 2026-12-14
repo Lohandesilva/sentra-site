@@ -117,7 +117,7 @@
     clientTools[TOOL_NAME] = function (params) {
       logged = params || {};
       /* If the agent doesn't hang up by itself, end the call shortly after logging. */
-      autoEndId = setTimeout(function () { endCall(); }, 12000);
+      autoEndId = setTimeout(function () { endCall(); }, 20000);
       return "Variation logged on the demo notice. Tell the caller it is logged, thank them, and end the call.";
     };
 
